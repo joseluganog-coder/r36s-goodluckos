@@ -1,0 +1,15 @@
+name: GA36 goodluckOS Display Fix
+on: [workflow_dispatch]
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build kernel
+        working-directory: kernel
+        run: docker buildx build --output type=local,dest=out .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goodluck-ga36-display-fix
+          path: kernel/out/android_boot_a33_panel1.img

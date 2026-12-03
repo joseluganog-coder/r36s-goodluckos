@@ -1,0 +1,10 @@
+GA36 goodluckOS Display Fix v0.1 experimental
+1. Envie o conteudo desta pasta para um repositorio GitHub (incluindo .github/workflows/display-fix.yml).
+2. Actions > GA36 goodluckOS Display Fix > Run workflow.
+3. Baixe o artifact e extraia android_boot_a33_panel1.img.
+4. Extraia goodluck_base_a33_panel1.zip original.
+5. No Windows, com Python instalado, execute:
+   python aplicar_fix.py goodluck_base_a33_panel1.img android_boot_a33_panel1.img goodluck_fix.img
+6. Grave goodluck_fix.img em outro microSD. Preserve o Debianator funcional.
+O script recusa imagens maiores que a area de boot original verificada. Se recusar, envie o erro.
+Driver transplantado do patch Debianator 0010; compilacao e teste ainda pendentes. Ambos os perfis de painel passam a usar a sequencia do Debianator; apenas A33 panel1 e distribuido pelo workflow.
