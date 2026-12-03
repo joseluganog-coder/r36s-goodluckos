@@ -237,9 +237,10 @@ static int jd9366_probe(struct mipi_dsi_device *dsi)
 	struct jd9366 *ctx;
 	int ret;
 
-	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
-	if (!ctx)
-		return -ENOMEM;
+	ctx = devm_drm_panel_alloc(dev, struct jd9366, panel,
+				   &jd9366_drm_funcs, DRM_MODE_CONNECTOR_DSI);
+	if (IS_ERR(ctx))
+		return PTR_ERR(ctx);
 
 	ctx->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
 	if (IS_ERR(ctx->reset_gpio)) {
@@ -268,10 +269,7 @@ static int jd9366_probe(struct mipi_dsi_device *dsi)
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
 			  MIPI_DSI_MODE_LPM;
 
-	drm_panel_init(&ctx->panel, &dsi->dev, &jd9366_drm_funcs,
-		       DRM_MODE_CONNECTOR_DPI);
-	ctx->panel.dev = dev;
-	ctx->panel.funcs = &jd9366_drm_funcs;
+	
 
 	ctx->panel.prepare_prev_first = true;
 	drm_panel_add(&ctx->panel);
